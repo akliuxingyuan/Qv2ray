@@ -121,7 +121,7 @@ namespace Qv2ray::core::connection
             }
             else if (type == "vless")
             {
-                const auto vlessServer = VLESSServerObject::fromJson(settings["vnext"].toArray().first().toObject());
+                const auto vlessServer = VLESSServerObject::fromJson(settings);
                 const auto streamSettingsObj = StreamSettingsObject::fromJson(streamSettings);
                 sharelink = vless::Serialize(streamSettingsObj, vlessServer, alias);
             }

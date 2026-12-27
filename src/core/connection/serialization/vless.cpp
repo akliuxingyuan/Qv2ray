@@ -60,13 +60,12 @@ namespace Qv2ray::core::connection
 
             // initialize QJsonObject with basic info
             VLESSServerObject server;
-            server.users << VLESSServerObject::UserObject{};
             StreamSettingsObject stream;
 
             server.address = host;
             server.port = port;
 
-            server.users.first().id = uuid;
+            server.id = uuid;
 
             // parse query
             QUrlQuery query(url.query());
@@ -80,7 +79,7 @@ namespace Qv2ray::core::connection
             // handle encryption
             const auto hasEncryption = query.hasQueryItem("encryption");
             const auto encryption = hasEncryption ? query.queryItemValue("encryption") : "none";
-            server.users.first().encryption = encryption;
+            server.encryption = encryption;
 
             // type-wise settings
             if (type == "kcp")
@@ -168,7 +167,7 @@ namespace Qv2ray::core::connection
             {
                 // flow
                 const auto flow = query.queryItemValue("flow");
-                server.users.first().flow = flow;
+                server.flow = flow;
 
                 // sni
                 const auto hasSNI = query.hasQueryItem("sni");
@@ -226,10 +225,8 @@ namespace Qv2ray::core::connection
 
             // assembling config
             CONFIGROOT root;
-            OUTBOUNDSETTING vConf;
             OUTBOUNDS outbounds;
-            vConf["vnext"] = QJsonArray{ server.toJson() };
-            outbounds.append(GenerateOutboundEntry(OUTBOUND_TAG_PROXY, "vless", vConf , stream.toJson()));
+            outbounds.append(GenerateOutboundEntry(OUTBOUND_TAG_PROXY, "vless", GenerateVLESSOUT(server) , stream.toJson()));
             JADD(outbounds);
 
             return root;
@@ -242,10 +239,10 @@ namespace Qv2ray::core::connection
             url.setScheme("vless");
             url.setHost(server.address);
             url.setPort(server.port);
-            url.setUserName(server.users.first().id);
+            url.setUserName(server.id);
 
             QUrlQuery query;
-            const auto encryption = server.users.first().encryption;
+            const auto encryption = server.encryption;
             if (encryption != "none")
                 query.addQueryItem("encryption", encryption);
 
@@ -313,7 +310,7 @@ namespace Qv2ray::core::connection
 
             if (security == "reality")
             {
-                const auto flow = server.users.first().flow;
+                const auto flow = server.flow;
                 query.addQueryItem("flow", flow);
 
                 const auto sni = stream.realitySettings.serverName;

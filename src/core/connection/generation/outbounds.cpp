@@ -71,6 +71,18 @@ namespace Qv2ray::core::connection::generation::outbounds
         return root;
     }
 
+    OUTBOUNDSETTING GenerateVLESSOUT(const VLESSServerObject &server)
+    {
+        return GenerateVLESSServerOUT(server.address, server.port, server.id, server.encryption, server.flow);
+    }
+
+    OUTBOUNDSETTING GenerateVLESSServerOUT(const QString &address, int port, const QString &id, const QString &encryption, const QString &flow)
+    {
+        OUTBOUNDSETTING root;
+        JADD(address, port, id, encryption, flow)
+        return root;
+    }
+
     OUTBOUNDSETTING GenerateHTTPSOCKSOut(const QString &addr, int port, bool useAuth, const QString &username, const QString &password)
     {
         OUTBOUNDSETTING root;

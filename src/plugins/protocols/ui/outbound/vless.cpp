@@ -1,9 +1,5 @@
 #include "vless.hpp"
 
-#define ENSURE_USERS                                                                                                                                 \
-    if (vless.users.isEmpty())                                                                                                                       \
-        vless.users.push_back({});
-
 VlessOutboundEditor::VlessOutboundEditor(QWidget *parent) : Qv2rayPlugin::QvPluginEditor(parent)
 {
     setupUi(this);
@@ -32,20 +28,16 @@ void VlessOutboundEditor::on_vLessIDTxt_textEdited(const QString &arg1)
     {
         BLACK(vLessIDTxt);
     }
-    ENSURE_USERS
-    vless.users.front().id = arg1;
+    vless.id = arg1;
 }
 
 void VlessOutboundEditor::on_vLessSecurityCombo_currentTextChanged(const QString &arg1)
 {
-    ENSURE_USERS
-    vless.users.front().encryption = arg1;
+    vless.encryption = arg1;
 }
 
 void VlessOutboundEditor::on_flowCombo_currentTextChanged(const QString &arg1)
 {
-
-    ENSURE_USERS
     PLUGIN_EDITOR_LOADING_GUARD
-    vless.users.front().flow = arg1;
+    vless.flow = arg1;
 }

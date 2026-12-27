@@ -31,7 +31,7 @@ const Qv2rayPlugin::OutboundInfoObject BuiltinSerializer::GetOutboundInfo(const 
     }
     else if (protocol == "vless")
     {
-        const auto vless = VLESSServerObject::fromJson(outbound["vnext"].toArray().first());
+        const auto vless = VLESSServerObject::fromJson(outbound);
         obj[INFO_SERVER] = vless.address;
         obj[INFO_PORT] = vless.port;
     }

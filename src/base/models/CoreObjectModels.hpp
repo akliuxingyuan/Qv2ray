@@ -471,20 +471,13 @@ namespace Qv2ray::base::objects
         // VLESS Server
         struct VLESSServerObject
         {
-            struct UserObject
-            {
-                QString id;
-                QString encryption = "none";
-                QString flow;
-                JSONSTRUCT_COMPARE(UserObject, id, encryption, flow)
-                JSONSTRUCT_REGISTER(UserObject, A(encryption), F(id, flow))
-            };
-
             QString address;
             int port = 0;
-            QList<UserObject> users;
-            JSONSTRUCT_COMPARE(VLESSServerObject, address, port, users)
-            JSONSTRUCT_REGISTER(VLESSServerObject, F(address, port, users))
+            QString id;
+            QString encryption = "none";
+            QString flow;
+            JSONSTRUCT_COMPARE(VLESSServerObject, address, port, id, encryption, flow)
+            JSONSTRUCT_REGISTER(VLESSServerObject, A(encryption), F(address, port, id, flow))
         };
         //
         // Trojan Server

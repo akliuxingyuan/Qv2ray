@@ -27,25 +27,16 @@ class VlessOutboundEditor
     {
         this->content = content;
         PLUGIN_EDITOR_LOADING_SCOPE({
-            if (content["vnext"].toArray().isEmpty())
-                content["vnext"] = QJsonArray{ QJsonObject{} };
-            vless = VLESSServerObject::fromJson(content["vnext"].toArray().first().toObject());
-            if (vless.users.isEmpty())
-                vless.users.push_back({});
-            const auto &user = vless.users.front();
-            vLessIDTxt->setText(user.id);
-            vLessSecurityCombo->setCurrentText(user.encryption);
-            flowCombo->setCurrentText(user.flow);
+            vless = VLESSServerObject::fromJson(content);
+            vLessIDTxt->setText(vless.id);
+            vLessSecurityCombo->setCurrentText(vless.encryption);
+            flowCombo->setCurrentText(vless.flow);
         })
     }
 
     const QJsonObject GetContent() const override
     {
-        auto result = content;
-        QJsonArray vnext;
-        vnext.append(vless.toJson());
-        result.insert("vnext", vnext);
-        return result;
+        return vless.toJson();
     }
 
   protected:
