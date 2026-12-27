@@ -22,7 +22,6 @@ class FreedomOutboundEditor
     {
         this->content = content;
         PLUGIN_EDITOR_LOADING_SCOPE({
-            DSCB->setCurrentText(content["domainStrategy"].toString());
             redirectTxt->setText(content["redirect"].toString());
         })
     };

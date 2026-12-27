@@ -112,6 +112,7 @@ void StreamSettingsWidget::SetStreamObject(const StreamSettingsObject &sso)
         tcpFastOpenCB->setChecked(stream.sockopt.tcpFastOpen);
         soMarkSpinBox->setValue(stream.sockopt.mark);
         tcpKeepAliveIntervalSpinBox->setValue(stream.sockopt.tcpKeepAliveInterval);
+        DSCB->setCurrentText(stream.sockopt.domainStrategy);
     }
 }
 
@@ -182,6 +183,11 @@ void StreamSettingsWidget::on_tcpFastOpenCB_stateChanged(int arg1)
 void StreamSettingsWidget::on_tProxyCB_currentIndexChanged(int arg1)
 {
     stream.sockopt.tproxy = tProxyCB->itemText(arg1);
+}
+
+void StreamSettingsWidget::on_DSCB_currentIndexChanged(int arg1)
+{
+    stream.sockopt.domainStrategy = DSCB->itemText(arg1);
 }
 
 void StreamSettingsWidget::on_quicSecurityCB_currentIndexChanged(int arg1)

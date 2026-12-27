@@ -18,12 +18,6 @@ void FreedomOutboundEditor::changeEvent(QEvent *e)
     }
 }
 
-void FreedomOutboundEditor::on_DSCB_currentTextChanged(const QString &arg1)
-{
-    PLUGIN_EDITOR_LOADING_GUARD
-    content["domainStrategy"] = arg1;
-}
-
 void FreedomOutboundEditor::on_redirectTxt_textEdited(const QString &arg1)
 {
     PLUGIN_EDITOR_LOADING_GUARD

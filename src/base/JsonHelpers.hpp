@@ -10,3 +10,6 @@
 // Add key value pair into JSON named 'root'
 #define JADDEx(field) root.insert(#field, field);
 #define JADD(...) FOR_EACH(JADDEx, __VA_ARGS__)
+#define JADD_JSON(json) \
+    for (auto it = json.begin(); it != json.end(); ++it) \
+        root.insert(it.key(), it.value());

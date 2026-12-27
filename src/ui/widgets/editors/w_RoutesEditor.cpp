@@ -322,9 +322,10 @@ RouteEditor::~RouteEditor()
 
 void RouteEditor::on_insertDirectBtn_clicked()
 {
-    auto freedom = GenerateFreedomOUT("AsIs", "");
+    FreedomObject freedom;
+    auto freedomServer = GenerateFreedomOUT(freedom);
     auto tag = "Freedom_" + QSTRN(QTime::currentTime().msecsSinceStartOfDay());
-    auto out = GenerateOutboundEntry(tag, "freedom", freedom, {});
+    auto out = GenerateOutboundEntry(tag, "freedom", freedomServer, {});
     // ADD NODE
     const auto _ = nodeDispatcher->CreateOutbound(make_normal_outbound(out));
     Q_UNUSED(_)
@@ -400,9 +401,10 @@ void RouteEditor::on_addDefaultBtn_clicked()
 void RouteEditor::on_insertBlackBtn_clicked()
 {
     LOADINGCHECK
-    auto blackHole = GenerateBlackHoleOUT(false);
+    FreedomObject blackhole;
+    auto blackHole = GenerateBlackHoleOUT(blackhole);
     auto tag = "BlackHole-" + QSTRN(QTime::currentTime().msecsSinceStartOfDay());
-    auto outbound = GenerateOutboundEntry(tag, "blackhole", blackHole, {});
+    auto outbound = GenerateOutboundEntry(tag, "freedom", blackHole, {});
     const auto _ = nodeDispatcher->CreateOutbound(make_normal_outbound(outbound));
     Q_UNUSED(_)
 }

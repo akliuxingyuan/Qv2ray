@@ -2,18 +2,19 @@
 namespace Qv2ray::core::connection::generation::outbounds
 {
 
-    OUTBOUNDSETTING GenerateFreedomOUT(const QString &domainStrategy, const QString &redirect)
+    OUTBOUNDSETTING GenerateFreedomOUT(const FreedomObject &freedom)
     {
         OUTBOUNDSETTING root;
-        JADD(domainStrategy, redirect)
+        QJsonObject json = freedom.toJson();
+        JADD_JSON(json)
         return root;
     }
-    OUTBOUNDSETTING GenerateBlackHoleOUT(bool useHTTP)
+
+    OUTBOUNDSETTING GenerateBlackHoleOUT(const FreedomObject &blackhole)
     {
         OUTBOUNDSETTING root;
-        QJsonObject resp;
-        resp.insert("type", useHTTP ? "http" : "none");
-        root.insert("response", resp);
+        QJsonObject json = blackhole.toJson();
+        JADD_JSON(json)
         return root;
     }
 

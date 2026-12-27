@@ -342,8 +342,17 @@ namespace Qv2ray::core::handler
             {
                 OUTBOUNDS outbounds(root["outbounds"].toArray());
                 const auto freeDS = (connConf.v2rayFreedomDNS) ? "UseIP" : "AsIs";
-                outbounds.append(GenerateOutboundEntry(OUTBOUND_TAG_DIRECT, "freedom", GenerateFreedomOUT(freeDS, ":0"), {}));
-                outbounds.append(GenerateOutboundEntry(OUTBOUND_TAG_BLACKHOLE, "blackhole", GenerateBlackHoleOUT(false), {}));
+                StreamSettingsObject stream;
+                stream.sockopt.domainStrategy = freeDS;
+                FreedomObject freedom;
+                freedom.redirect = ":0";
+                FreedomObject blackhole;
+                FreedomObject::FirewallRuleObject rule;
+                rule.action = "block";
+                rule.delay = "0";
+                blackhole.firewall.append(rule);
+                outbounds.append(GenerateOutboundEntry(OUTBOUND_TAG_DIRECT, "freedom", GenerateFreedomOUT(freedom), stream.toJson()));
+                outbounds.append(GenerateOutboundEntry(OUTBOUND_TAG_BLACKHOLE, "freedom", GenerateBlackHoleOUT(blackhole), {}));
                 root["outbounds"] = outbounds;
             }
 

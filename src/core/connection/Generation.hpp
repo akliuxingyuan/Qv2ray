@@ -41,8 +41,8 @@ namespace Qv2ray::core::connection::generation
 
     namespace outbounds
     {
-        OUTBOUNDSETTING GenerateFreedomOUT(const QString &domainStrategy, const QString &redirect);
-        OUTBOUNDSETTING GenerateBlackHoleOUT(bool useHTTP);
+        OUTBOUNDSETTING GenerateFreedomOUT(const FreedomObject &freedom);
+        OUTBOUNDSETTING GenerateBlackHoleOUT(const FreedomObject &blackhole);
         OUTBOUNDSETTING GenerateShadowSocksOUT(const QList<ShadowSocksServerObject> &servers);
         OUTBOUNDSETTING GenerateShadowSocksServerOUT(const QString &address, int port, const QString &method, const QString &password);
         OUTBOUNDSETTING GenerateTrojanOUT(const QList<TrojanServerObject> &servers);

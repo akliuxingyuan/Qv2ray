@@ -277,9 +277,10 @@ namespace Qv2ray::base::objects
             int mark = 0;
             bool tcpFastOpen = false;
             QString tproxy = "off";
+            QString domainStrategy = "AsIs";
             int tcpKeepAliveInterval = 0;
-            JSONSTRUCT_COMPARE(SockoptObject, mark, tcpFastOpen, tproxy, tcpKeepAliveInterval)
-            JSONSTRUCT_REGISTER(SockoptObject, F(mark, tcpFastOpen, tproxy, tcpKeepAliveInterval))
+            JSONSTRUCT_COMPARE(SockoptObject, mark, tcpFastOpen, tproxy, domainStrategy, tcpKeepAliveInterval)
+            JSONSTRUCT_REGISTER(SockoptObject, F(mark, tcpFastOpen, tproxy, domainStrategy, tcpKeepAliveInterval))
         };
         //
         //
@@ -499,6 +500,37 @@ namespace Qv2ray::base::objects
             int version = 2;
             JSONSTRUCT_COMPARE(HysteriaServerObject, address, port, version)
             JSONSTRUCT_REGISTER(HysteriaServerObject, A(version), F(address, port))
+        };
+        //
+        // Freedom Server
+        struct FreedomObject
+        {
+            struct ReplyObject
+            {
+                QString type = "none";
+                QString customResponseData;
+                JSONSTRUCT_COMPARE(ReplyObject, type, customResponseData)
+                JSONSTRUCT_REGISTER(ReplyObject, F(type, customResponseData))
+            };
+
+            struct FirewallRuleObject
+            {
+                QString action;
+                QString network;
+                QString port;
+                QList<QString> ip;
+                QString delay;
+                QString logLevel = "info";
+                ReplyObject reply;
+                JSONSTRUCT_COMPARE(FirewallRuleObject, action, network, port, ip, delay, logLevel, reply)
+                JSONSTRUCT_REGISTER(FirewallRuleObject, F(action, network, port, ip, delay, logLevel, reply))
+            };
+
+            QString redirect;
+            int userLevel = 0;
+            QList<FirewallRuleObject> firewall;
+            JSONSTRUCT_COMPARE(FreedomObject, redirect, userLevel, firewall)
+            JSONSTRUCT_REGISTER(FreedomObject, F(redirect, userLevel, firewall))
         };
     } // namespace protocol
 } // namespace Qv2ray::base::objects
