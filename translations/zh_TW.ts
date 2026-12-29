@@ -364,7 +364,7 @@
       <translation>解析 IP</translation>
     </message>
     <message>
-      <source>The current system&apos;s IP address is used to notify the server of the client&apos;s location when querying DNS. 
+      <source>The current system&apos;s IP address is used to notify the server of the client&apos;s location when querying DNS.
 
 It cannot be a private address.</source>
       <translation>當前系統的 IP 位址。用作在查詢 DNS 時提示伺服器用戶端所在的位置。
@@ -3277,8 +3277,8 @@ Maybe you have downloaded the wrong core?</source>
       <translation>模式</translation>
     </message>
     <message>
-      <source>Open pinnedPeerCertificateChainSha256 Editor</source>
-      <translation>打開 pinnedPeerCerCercatateChainSha256 編輯器</translation>
+      <source>Open pinnedPeerCertSha256 Editor</source>
+      <translation>打開 pinnedPeerCertSha256 編輯器</translation>
     </message>
     <message>
       <source>Method</source>
@@ -3873,8 +3873,8 @@ Maybe you have downloaded the wrong core?</source>
   <context>
     <name>ChainSha256Editor</name>
     <message>
-      <source>pinnedPeerCertificateChainSha256 Editor</source>
-      <translation>pinnedPeerCerCercatateChainSha256 編輯器</translation>
+      <source>pinnedPeerCertSha256 Editor</source>
+      <translation>pinnedPeerCertSha256 編輯器</translation>
     </message>
     <message>
       <source>Invalid Certificate Hash Chain</source>

@@ -53,7 +53,7 @@ namespace Qv2ray::core::connection
                 }
                 // L("net: " << net.toStdString());
                 // L("tls: " << tls);
-                stream.network = net;
+                stream.method = net;
                 stream.security = tls ? "tls" : "";
             }
             // Host Port UUID AlterID
@@ -145,32 +145,32 @@ namespace Qv2ray::core::connection
             QUrlQuery query;
             url.setFragment(alias, QUrl::StrictMode);
 
-            if (stream.network == "tcp")
+            if (stream.method == "tcp")
             {
                 if (!stream.tcpSettings.header.type.isEmpty() && stream.tcpSettings.header.type != "none")
                     query.addQueryItem("type", stream.tcpSettings.header.type);
             }
-            else if (stream.network == "http")
+            else if (stream.method == "http")
             {
                 if (!stream.httpSettings.host.isEmpty())
                     query.addQueryItem("host", stream.httpSettings.host.first());
                 query.addQueryItem("path", stream.httpSettings.path.isEmpty() ? "/" : stream.httpSettings.path);
             }
-            else if (stream.network == "ws")
+            else if (stream.method == "ws")
             {
                 if (stream.wsSettings.headers.contains("Host") && !stream.wsSettings.headers["Host"].isEmpty())
                     query.addQueryItem("host", stream.wsSettings.headers["Host"]);
                 if (!stream.wsSettings.path.isEmpty() && stream.wsSettings.path != "/")
                     query.addQueryItem("path", stream.wsSettings.path);
             }
-            else if (stream.network == "kcp")
+            else if (stream.method == "kcp")
             {
                 if (!stream.kcpSettings.seed.isEmpty() && stream.kcpSettings.seed != "")
                     query.addQueryItem("seed", stream.kcpSettings.seed);
                 if (!stream.kcpSettings.header.type.isEmpty() && stream.kcpSettings.header.type != "none")
                     query.addQueryItem("type", stream.kcpSettings.header.type);
             }
-            else if (stream.network == "quic")
+            else if (stream.method == "quic")
             {
                 if (!stream.quicSettings.security.isEmpty() && stream.quicSettings.security != "none")
                     query.addQueryItem("security", stream.quicSettings.security);
@@ -179,7 +179,7 @@ namespace Qv2ray::core::connection
                 if (!stream.quicSettings.header.type.isEmpty() && stream.quicSettings.header.type != "none")
                     query.addQueryItem("headers", stream.quicSettings.header.type);
             }
-            else if (stream.network == "grpc")
+            else if (stream.method == "grpc")
             {
                 if (!stream.grpcSettings.serviceName.isEmpty())
                     query.addQueryItem("serviceName", stream.grpcSettings.serviceName);
@@ -189,7 +189,7 @@ namespace Qv2ray::core::connection
                 return {};
             }
             bool hasTLS = stream.security == "tls";
-            auto protocol = stream.network;
+            auto protocol = stream.method;
             if (hasTLS)
                 protocol += "+tls";
             if (stream.security == "tls")

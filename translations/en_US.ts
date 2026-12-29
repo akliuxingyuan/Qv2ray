@@ -359,7 +359,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>The current system&apos;s IP address is used to notify the server of the client&apos;s location when querying DNS. 
+        <source>The current system&apos;s IP address is used to notify the server of the client&apos;s location when querying DNS.
 
 It cannot be a private address.</source>
         <translation type="unfinished"></translation>
@@ -3260,7 +3260,7 @@ Maybe you have downloaded the wrong core?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Open pinnedPeerCertificateChainSha256 Editor</source>
+        <source>Open pinnedPeerCertSha256 Editor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3876,7 +3876,7 @@ Maybe you have downloaded the wrong core?</source>
 <context>
     <name>ChainSha256Editor</name>
     <message>
-        <source>pinnedPeerCertificateChainSha256 Editor</source>
+        <source>pinnedPeerCertSha256 Editor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

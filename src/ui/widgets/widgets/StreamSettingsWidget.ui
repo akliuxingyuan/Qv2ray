@@ -792,22 +792,32 @@
           <widget class="QComboBox" name="transportCombo">
            <item>
             <property name="text">
-             <string notr="true">tcp</string>
+             <string notr="true">raw</string>
             </property>
            </item>
            <item>
             <property name="text">
-             <string notr="true">http</string>
+             <string notr="true">xdrive</string>
             </property>
            </item>
            <item>
             <property name="text">
-             <string notr="true">ws</string>
+             <string notr="true">mkcp</string>
             </property>
            </item>
            <item>
             <property name="text">
-             <string notr="true">kcp</string>
+             <string notr="true">grpc</string>
+            </property>
+           </item>
+            <item>
+            <property name="text">
+             <string notr="true">websocket</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string notr="true">httpupgrade</string>
             </property>
            </item>
            <item>
@@ -817,12 +827,7 @@
            </item>
            <item>
             <property name="text">
-             <string notr="true">quic</string>
-            </property>
-           </item>
-           <item>
-            <property name="text">
-             <string notr="true">grpc</string>
+             <string notr="true">masque</string>
             </property>
            </item>
           </widget>
@@ -933,9 +938,9 @@
         </widget>
        </item>
        <item row="7" column="0" colspan="2">
-        <widget class="QPushButton" name="pinnedPeerCertificateChainSha256Btn">
+        <widget class="QPushButton" name="pinnedPeerCertSha256Btn">
          <property name="text">
-          <string>Open pinnedPeerCertificateChainSha256 Editor</string>
+          <string>Open pinnedPeerCertSha256 Editor</string>
          </property>
         </widget>
        </item>

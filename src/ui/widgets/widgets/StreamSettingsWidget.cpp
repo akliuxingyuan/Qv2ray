@@ -32,7 +32,7 @@ StreamSettingsObject StreamSettingsWidget::GetStreamSettings() const
 void StreamSettingsWidget::SetStreamObject(const StreamSettingsObject &sso)
 {
     stream = sso;
-    transportCombo->setCurrentText(stream.network);
+    transportCombo->setCurrentText(stream.method);
     // TLS/REALITY
     {
         const static QMap<QString, int> securityIndexMap{ { "none", 0 }, { "tls", 1 }, { "reality", 2 } };
@@ -280,7 +280,7 @@ void StreamSettingsWidget::on_tcpResponseEditBtn_clicked()
 
 void StreamSettingsWidget::on_transportCombo_currentIndexChanged(int arg1)
 {
-    stream.network = transportCombo->itemText(arg1);
+    stream.method = transportCombo->itemText(arg1);
     v2rayStackView->setCurrentIndex(arg1);
 }
 
@@ -342,12 +342,12 @@ void StreamSettingsWidget::on_wsBrowserForwardCB_stateChanged(int arg1)
     stream.wsSettings.useBrowserForwarding = arg1 == Qt::Checked;
 }
 
-void StreamSettingsWidget::on_pinnedPeerCertificateChainSha256Btn_clicked()
+void StreamSettingsWidget::on_pinnedPeerCertSha256Btn_clicked()
 {
-    ChainSha256Editor ed(this, stream.tlsSettings.pinnedPeerCertificateChainSha256);
+    ChainSha256Editor ed(this, QList<QString>(stream.tlsSettings.pinnedPeerCertSha256.split(",")));
     if (ed.exec() == QDialog::Accepted)
     {
-        stream.tlsSettings.pinnedPeerCertificateChainSha256 = QList<QString>(ed);
+        stream.tlsSettings.pinnedPeerCertSha256 = QList<QString>(ed).join(",");
     }
 }
 

@@ -74,7 +74,7 @@ namespace Qv2ray::core::connection
             const auto hasType = query.hasQueryItem("type");
             const auto type = hasType ? query.queryItemValue("type") : "tcp";
             if (type != "tcp")
-                stream.network = type;
+                stream.method = type;
 
             // handle encryption
             const auto hasEncryption = query.hasQueryItem("encryption");
@@ -246,15 +246,15 @@ namespace Qv2ray::core::connection
             if (encryption != "none")
                 query.addQueryItem("encryption", encryption);
 
-            const auto network = stream.network;
-            if (network != "tcp")
-                query.addQueryItem("type", network);
+            const auto method = stream.method;
+            if (method != "tcp")
+                query.addQueryItem("type", method);
 
             const auto security = stream.security;
             if (security != "none")
                 query.addQueryItem("security", security);
 
-            if (network == "kcp")
+            if (method == "kcp")
             {
                 const auto seed = stream.kcpSettings.seed;
                 if (!seed.isEmpty())
@@ -264,7 +264,7 @@ namespace Qv2ray::core::connection
                 if (headerType != "none")
                     query.addQueryItem("headerType", headerType);
             }
-            else if (network == "http")
+            else if (method == "http")
             {
                 const auto path = stream.httpSettings.path;
                 query.addQueryItem("path", QUrl::toPercentEncoding(path));
@@ -272,7 +272,7 @@ namespace Qv2ray::core::connection
                 const auto hosts = stream.httpSettings.host;
                 query.addQueryItem("host", QUrl::toPercentEncoding(hosts.join(",")));
             }
-            else if (network == "ws")
+            else if (method == "ws")
             {
                 const auto path = stream.wsSettings.path;
                 query.addQueryItem("path", QUrl::toPercentEncoding(path));
@@ -280,7 +280,7 @@ namespace Qv2ray::core::connection
                 const auto host = stream.wsSettings.headers["Host"];
                 query.addQueryItem("host", host);
             }
-            else if (network == "quic")
+            else if (method == "quic")
             {
                 const auto quicSecurity = stream.quicSettings.security;
                 if (quicSecurity != "none")
@@ -295,7 +295,7 @@ namespace Qv2ray::core::connection
                         query.addQueryItem("headerType", headerType);
                 }
             }
-            else if (network == "grpc")
+            else if (method == "grpc")
             {
                 auto serviceName = QString("GunService");
                 if (!stream.grpcSettings.serviceName.isEmpty())

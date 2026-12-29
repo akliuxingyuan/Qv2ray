@@ -63,16 +63,16 @@ namespace Qv2ray::core::connection
             if (query.hasQueryItem("pinSHA256"))
             {
                 QString val = query.queryItemValue("pinSHA256");
-                stream.tlsSettings.pinnedPeerCertificateChainSha256.append(val);
+                stream.tlsSettings.pinnedPeerCertSha256 = val;
             }
             if (query.hasQueryItem("mport") || query.hasQueryItem("ports"))
             {
                 stream.finalmask.quicParams.udpHop.ports = query.hasQueryItem("mport") ?
                     query.queryItemValue("mport") : query.queryItemValue("ports");
             }
-            stream.finalmask.quicParams.brutalUp = "1000mbps";
-            stream.finalmask.quicParams.brutalDown = "1000mbps";
-            stream.network = "hysteria";
+            stream.finalmask.quicParams.brutalUp = "1000 mbps";
+            stream.finalmask.quicParams.brutalDown = "1000 mbps";
+            stream.method = "hysteria";
 
             CONFIGROOT root;
             OUTBOUNDS outbounds;
@@ -97,9 +97,9 @@ namespace Qv2ray::core::connection
             {
                 query.addQueryItem("sni", stream.tlsSettings.serverName);
             }
-            if (!stream.tlsSettings.pinnedPeerCertificateChainSha256.isEmpty())
+            if (!stream.tlsSettings.pinnedPeerCertSha256.isEmpty())
             {
-                query.addQueryItem("pinSHA256", stream.tlsSettings.pinnedPeerCertificateChainSha256.first());
+                query.addQueryItem("pinSHA256", stream.tlsSettings.pinnedPeerCertSha256);
             }
             if (!stream.finalmask.udp.isEmpty())
             {

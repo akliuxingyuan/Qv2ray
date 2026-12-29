@@ -23,28 +23,28 @@ namespace Qv2ray::core::connection
             vmessUriRoot["aid"] = server.users.front().alterId;
             const auto scy = server.users.front().security;
             vmessUriRoot["scy"] = (scy == "aes-128-gcm" || scy == "chacha20-poly1305" || scy == "none" || scy == "zero") ? scy : "auto";
-            vmessUriRoot["net"] = transfer.network == "http" ? "h2" : transfer.network;
+            vmessUriRoot["net"] = transfer.method == "http" ? "h2" : transfer.method;
             vmessUriRoot["tls"] = transfer.security == "tls" ? "tls" : "none";
             if (transfer.security == "tls")
             {
                 vmessUriRoot["sni"] = transfer.tlsSettings.serverName;
             }
 
-            if (transfer.network == "tcp")
+            if (transfer.method == "tcp")
             {
                 vmessUriRoot["type"] = transfer.tcpSettings.header.type;
             }
-            else if (transfer.network == "kcp")
+            else if (transfer.method == "kcp")
             {
                 vmessUriRoot["type"] = transfer.kcpSettings.header.type;
             }
-            else if (transfer.network == "quic")
+            else if (transfer.method == "quic")
             {
                 vmessUriRoot["type"] = transfer.quicSettings.header.type;
                 vmessUriRoot["host"] = transfer.quicSettings.security;
                 vmessUriRoot["path"] = transfer.quicSettings.key;
             }
-            else if (transfer.network == "ws")
+            else if (transfer.method == "ws")
             {
                 auto x = transfer.wsSettings.headers;
                 auto host = x.contains("host");
@@ -54,12 +54,12 @@ namespace Qv2ray::core::connection
                 vmessUriRoot["host"] = realHost;
                 vmessUriRoot["path"] = transfer.wsSettings.path;
             }
-            else if (transfer.network == "h2" || transfer.network == "http")
+            else if (transfer.method == "h2" || transfer.method == "http")
             {
                 vmessUriRoot["host"] = transfer.httpSettings.host.join(",");
                 vmessUriRoot["path"] = transfer.httpSettings.path;
             }
-            else if (transfer.network == "grpc")
+            else if (transfer.method == "grpc")
             {
                 vmessUriRoot["path"] = transfer.grpcSettings.serviceName;
             }
@@ -295,7 +295,7 @@ namespace Qv2ray::core::connection
             // NOTE(DuckSoft): Damn vmess:// just don't write 'http' properly
             if (net == "h2")
                 net = "http";
-            streaming.network = net;
+            streaming.method = net;
             //
             // VMess root config
             OUTBOUNDSETTING vConf;

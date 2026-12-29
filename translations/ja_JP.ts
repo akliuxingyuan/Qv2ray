@@ -364,7 +364,7 @@
       <translation>解決済みIP</translation>
     </message>
     <message>
-      <source>The current system&apos;s IP address is used to notify the server of the client&apos;s location when querying DNS. 
+      <source>The current system&apos;s IP address is used to notify the server of the client&apos;s location when querying DNS.
 
 It cannot be a private address.</source>
       <translation>DNS照会時にクライアントの位置をサーバに通知するために使用される現在のシステムのIPアドレス。
@@ -3277,8 +3277,8 @@ Maybe you have downloaded the wrong core?</source>
       <translation>モード</translation>
     </message>
     <message>
-      <source>Open pinnedPeerCertificateChainSha256 Editor</source>
-      <translation>pinnedPeerCertificateChainSha256 エディタを開く</translation>
+      <source>Open pinnedPeerCertSha256 Editor</source>
+      <translation>pinnedPeerCertSha256 エディタを開く</translation>
     </message>
     <message>
       <source>Method</source>
@@ -3873,8 +3873,8 @@ Maybe you have downloaded the wrong core?</source>
   <context>
     <name>ChainSha256Editor</name>
     <message>
-      <source>pinnedPeerCertificateChainSha256 Editor</source>
-      <translation>pinnedPeerCertificateChainSha256 エディター</translation>
+      <source>pinnedPeerCertSha256 Editor</source>
+      <translation>pinnedPeerCertSha256 エディター</translation>
     </message>
     <message>
       <source>Invalid Certificate Hash Chain</source>

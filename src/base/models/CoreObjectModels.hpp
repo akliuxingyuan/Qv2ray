@@ -303,12 +303,12 @@ namespace Qv2ray::base::objects
             bool enableSessionResumption = false;
             bool disableSystemRoot = false;
             QList<QString> alpn;
-            QList<QString> pinnedPeerCertificateChainSha256;
+            QString pinnedPeerCertSha256;
             QList<CertificateObject> certificates;
             JSONSTRUCT_COMPARE(TLSObject, serverName, allowInsecure, enableSessionResumption, disableSystemRoot, alpn,
-                               pinnedPeerCertificateChainSha256, certificates)
+                               pinnedPeerCertSha256, certificates)
             JSONSTRUCT_REGISTER(TLSObject, F(serverName, allowInsecure, enableSessionResumption, disableSystemRoot, alpn,
-                                             pinnedPeerCertificateChainSha256, certificates))
+                                             pinnedPeerCertSha256, certificates))
         };
         //
         //
@@ -379,7 +379,7 @@ namespace Qv2ray::base::objects
     //
     struct StreamSettingsObject
     {
-        QString network = "tcp";
+        QString method = "raw";
         QString security = "none";
         transfer::SockoptObject sockopt;
         transfer::TLSObject tlsSettings;
@@ -392,9 +392,9 @@ namespace Qv2ray::base::objects
         transfer::REALITYObject realitySettings;
         transfer::HysteriaObject hysteriaSettings;
         transfer::FinalMaskObject finalmask;
-        JSONSTRUCT_COMPARE(StreamSettingsObject, network, security, sockopt, //
+        JSONSTRUCT_COMPARE(StreamSettingsObject, method, security, sockopt, //
                            tcpSettings, tlsSettings, kcpSettings, wsSettings, httpSettings, quicSettings, grpcSettings, realitySettings, hysteriaSettings, finalmask)
-        JSONSTRUCT_REGISTER(StreamSettingsObject, F(network, security, sockopt),
+        JSONSTRUCT_REGISTER(StreamSettingsObject, F(method, security, sockopt),
                             F(tcpSettings, tlsSettings, kcpSettings, wsSettings, httpSettings, quicSettings, grpcSettings, realitySettings, hysteriaSettings, finalmask))
     };
 

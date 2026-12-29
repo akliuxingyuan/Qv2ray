@@ -366,7 +366,7 @@
       <translation>解析IP</translation>
     </message>
     <message>
-      <source>The current system&apos;s IP address is used to notify the server of the client&apos;s location when querying DNS. 
+      <source>The current system&apos;s IP address is used to notify the server of the client&apos;s location when querying DNS.
 
 It cannot be a private address.</source>
       <translation>當前係統嘅IP地阯用於喺查詢DNS時通知服務器客户端嘅位置。
@@ -2946,7 +2946,7 @@ Maybe you have downloaded the wrong core?</translation>
     <message>
       <source>Import scheme &apos;%1&apos; made by &apos;%2&apos;? <byte value="xd"/>
  Description: %3</source>
-      <translation type="unfinished">Import scheme &apos;%1&apos; made by &apos;%2&apos;? 
+      <translation type="unfinished">Import scheme &apos;%1&apos; made by &apos;%2&apos;?
  Description: %3</translation>
     </message>
     <message>
@@ -3294,8 +3294,8 @@ Maybe you have downloaded the wrong core?</translation>
       <translation type="unfinished">Mode</translation>
     </message>
     <message>
-      <source>Open pinnedPeerCertificateChainSha256 Editor</source>
-      <translation type="unfinished">Open pinnedPeerCertificateChainSha256 Editor</translation>
+      <source>Open pinnedPeerCertSha256 Editor</source>
+      <translation type="unfinished">Open pinnedPeerCertSha256 Editor</translation>
     </message>
     <message>
       <source>Method</source>
@@ -3890,8 +3890,8 @@ Maybe you have downloaded the wrong core?</translation>
   <context>
     <name>ChainSha256Editor</name>
     <message>
-      <source>pinnedPeerCertificateChainSha256 Editor</source>
-      <translation type="unfinished">pinnedPeerCertificateChainSha256 Editor</translation>
+      <source>pinnedPeerCertSha256 Editor</source>
+      <translation type="unfinished">pinnedPeerCertSha256 Editor</translation>
     </message>
     <message>
       <source>Invalid Certificate Hash Chain</source>
